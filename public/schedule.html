@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediTrack — Daily Schedule</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <link rel="stylesheet" href="/assets/css/pages.css" />
+</head>
+<body>
+  <div id="page-body">
+    <div id="schedule-notify-banner"></div>
+
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <button type="button" class="btn btn-secondary btn-sm" id="sched-prev-day">← Prev</button>
+        <input type="date" id="sched-date-picker" class="form-control" style="width:auto;" />
+        <button type="button" class="btn btn-secondary btn-sm" id="sched-today-btn">Today</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="sched-next-day">Next →</button>
+      </div>
+      <div class="toolbar-group" id="sched-summary-pills"></div>
+    </div>
+
+    <div id="schedule-container"></div>
+  </div>
+
+  <script type="module" src="/assets/js/pages/schedule.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Environment variables (keep example template)
+.env
+.env.*
+!.env.example
+
+# SQLite databases & journal files
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+
+# Logs & test coverage
+*.log
+npm-debug.log*
+coverage/
+
+# IDE & OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini

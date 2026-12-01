@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediTrack — Stock & Expiry</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <link rel="stylesheet" href="/assets/css/pages.css" />
+</head>
+<body>
+  <div id="page-body">
+    <section class="kpi-grid" id="inventory-kpis"></section>
+
+    <div class="toolbar">
+      <div class="segmented" id="inventory-filter-tabs">
+        <button type="button" class="segmented-btn active" data-filter="all">All Active & Paused</button>
+        <button type="button" class="segmented-btn" data-filter="low_stock">Low / Out of Stock</button>
+        <button type="button" class="segmented-btn" data-filter="expiring">Expiring & Expired</button>
+      </div>
+      <div class="toolbar-group">
+        <a href="/medicines.html" class="btn btn-secondary btn-sm">Manage Catalog</a>
+      </div>
+    </div>
+
+    <div class="card" id="inventory-card">
+      <div id="inventory-table-wrap"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/assets/js/pages/inventory.js"></script>
+</body>
+</html>

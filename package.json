@@ -1,0 +1,29 @@
+{
+  "name": "meditrack",
+  "version": "1.0.0",
+  "description": "MediTrack - Smart Medicine & Health Reminder System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:init": "node src/db/init.js",
+    "seed": "node src/db/seed.js",
+    "test": "node --test tests/unit/*.test.js tests/integration/*.test.js"
+  },
+  "keywords": [
+    "meditrack",
+    "medicine-reminder",
+    "health",
+    "sqlite",
+    "express",
+    "chartjs"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "chart.js": "^4.4.8",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0"
+  }
+}

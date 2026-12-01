@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediTrack — Medicines</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <link rel="stylesheet" href="/assets/css/pages.css" />
+</head>
+<body>
+  <div id="page-body">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <div class="search-input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="med-search" class="form-control" placeholder="Search medicine or generic..." />
+        </div>
+        <select id="med-filter-status" class="form-control" style="width:auto;min-width:140px;">
+          <option value="active">Active</option>
+          <option value="paused">Paused</option>
+          <option value="archived">Archived (History Preserved)</option>
+          <option value="all">All Statuses</option>
+        </select>
+        <select id="med-filter-form" class="form-control" style="width:auto;min-width:130px;">
+          <option value="all">All Forms</option>
+          <option value="tablet">Tablet</option>
+          <option value="capsule">Capsule</option>
+          <option value="syrup">Syrup</option>
+          <option value="drops">Drops</option>
+          <option value="inhaler">Inhaler</option>
+          <option value="injection">Injection</option>
+          <option value="ointment">Ointment</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="toolbar-group">
+        <button type="button" class="btn btn-primary" id="btn-add-medicine">+ Add Medicine</button>
+      </div>
+    </div>
+
+    <div id="medicines-error-banner"></div>
+    <div id="medicines-container"></div>
+  </div>
+
+  <script type="module" src="/assets/js/pages/medicines.js"></script>
+</body>
+</html>

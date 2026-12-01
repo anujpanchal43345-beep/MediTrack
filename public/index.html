@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediTrack — Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <link rel="stylesheet" href="/assets/css/pages.css" />
+  <script src="/vendor/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="page-body">
+    <div id="dashboard-banner-area"></div>
+
+    <section class="kpi-grid" id="dashboard-kpis"></section>
+
+    <section class="dashboard-grid">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Today's Medication Timeline</h2>
+            <p class="card-subtitle" id="today-date-subtitle">Loading today's doses...</p>
+          </div>
+          <a href="/schedule.html" class="btn btn-secondary btn-sm">Full Schedule</a>
+        </div>
+        <div id="dashboard-timeline"></div>
+      </div>
+
+      <div class="dashboard-stack">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">7-Day Adherence</h2>
+              <p class="card-subtitle">Daily completion percentage</p>
+            </div>
+            <a href="/analytics.html" class="btn btn-ghost btn-sm">Details →</a>
+          </div>
+          <div class="card-body">
+            <div class="chart-box-sm" id="dash-chart-wrap">
+              <canvas id="dash-adherence-chart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Stock & Expiry Alerts</h2>
+              <p class="card-subtitle">Items needing attention</p>
+            </div>
+            <a href="/inventory.html" class="btn btn-secondary btn-sm">Manage</a>
+          </div>
+          <div class="card-body" id="dashboard-alerts"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="/assets/js/pages/dashboard.js"></script>
+</body>
+</html>

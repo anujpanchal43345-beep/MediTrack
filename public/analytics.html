@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediTrack — Analytics</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <link rel="stylesheet" href="/assets/css/pages.css" />
+  <script src="/vendor/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="page-body">
+    <div class="toolbar">
+      <div class="segmented" id="analytics-range-tabs">
+        <button type="button" class="segmented-btn" data-range="7d">Last 7 Days</button>
+        <button type="button" class="segmented-btn active" data-range="30d">Last 30 Days</button>
+        <button type="button" class="segmented-btn" data-range="90d">Last 90 Days</button>
+      </div>
+      <div class="toolbar-group">
+        <a href="/history.html" class="btn btn-secondary btn-sm">View Raw History</a>
+      </div>
+    </div>
+
+    <section class="kpi-grid" id="analytics-kpis"></section>
+
+    <div id="analytics-error-area"></div>
+
+    <section class="charts-grid" id="analytics-charts-grid">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">1. Adherence Trend Over Time</h2>
+            <p class="card-subtitle">Daily completion percentage</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="chart-box" id="chart-wrap-trend"><canvas id="chart-trend"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">2. Dose Status Breakdown</h2>
+            <p class="card-subtitle">Taken vs. Skipped vs. Missed</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="chart-box" id="chart-wrap-breakdown"><canvas id="chart-breakdown"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">3. Adherence by Medicine</h2>
+            <p class="card-subtitle">Includes preserved archived medicines</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="chart-box" id="chart-wrap-medicine"><canvas id="chart-medicine"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">4. Time-of-Day Adherence</h2>
+            <p class="card-subtitle">Morning, Afternoon, Evening & Night</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="chart-box" id="chart-wrap-tod"><canvas id="chart-tod"></canvas></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="/assets/js/pages/analytics.js"></script>
+</body>
+</html>

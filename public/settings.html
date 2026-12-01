@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediTrack — Settings</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <link rel="stylesheet" href="/assets/css/pages.css" />
+</head>
+<body>
+  <div id="page-body">
+    <div id="settings-error-area"></div>
+
+    <div class="settings-grid">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Profile & Tracking Preferences</h2>
+            <p class="card-subtitle">Local single-user settings saved in SQLite</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <form id="settings-form" class="form-grid">
+            <div class="form-field full">
+              <label class="form-label" for="set-user-name">Profile Display Name</label>
+              <input type="text" id="set-user-name" class="form-control" maxlength="80" required />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="set-expiry-days">Expiry Warning Window (Days)</label>
+              <input type="number" min="1" max="365" id="set-expiry-days" class="form-control" required />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="set-grace-mins">Missed Dose Grace Window (Mins)</label>
+              <input type="number" min="5" max="720" id="set-grace-mins" class="form-control" required />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="set-snooze-mins">Default Snooze Duration (Mins)</label>
+              <input type="number" min="1" max="120" id="set-snooze-mins" class="form-control" required />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="set-theme">Appearance Theme</label>
+              <select id="set-theme" class="form-control">
+                <option value="light">Light (Emerald & White)</option>
+                <option value="dark">Dark (Slate & Emerald)</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <div class="toggle-row">
+                <div>
+                  <div style="font-weight:500;">Browser Desktop Notifications</div>
+                  <div style="font-size:12px;color:var(--text-muted);">Triggers popups while MediTrack is open in a browser tab.</div>
+                </div>
+                <input type="checkbox" id="set-notify" style="width:18px;height:18px;accent-color:var(--accent);" />
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <div style="font-weight:500;">Audio Reminder Chime</div>
+                  <div style="font-size:12px;color:var(--text-muted);">Plays a gentle chime when a dose becomes due.</div>
+                </div>
+                <input type="checkbox" id="set-sound" style="width:18px;height:18px;accent-color:var(--accent);" />
+              </div>
+            </div>
+            <div class="form-field full" style="display:flex;justify-content:flex-end;gap:10px;">
+              <button type="submit" class="btn btn-primary" id="settings-save-btn">Save Preferences</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="dashboard-stack">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Browser Notification Diagnostics</h2>
+              <p class="card-subtitle">Permission status & open-tab behavior</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="settings-notify-status" style="margin-bottom:14px;"></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" id="settings-req-notify">Request Permission</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="settings-test-sound">Test Audio Chime</button>
+            </div>
+            <p style="font-size:12.5px;color:var(--text-muted);margin-top:12px;line-height:1.55;">
+              <strong>Limitation notice:</strong> Without a cloud push server, standard browser notifications require at least one MediTrack tab to remain open. When the browser is closed, MediTrack reconciles missed doses automatically on the local server and reports them on your next visit.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Data Backup & Demo Dataset</h2>
+              <p class="card-subtitle">100% local SQLite storage · No cloud sync</p>
+            </div>
+          </div>
+          <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+              <div>
+                <div style="font-weight:500;">Download JSON Backup</div>
+                <div style="font-size:12px;color:var(--text-muted);">Exports medicines, schedules, logs, stock ledger & settings.</div>
+              </div>
+              <a href="/api/v1/settings/backup" class="btn btn-secondary btn-sm">Download JSON</a>
+            </div>
+            <div style="border-top:1px solid var(--border-subtle);padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+              <div>
+                <div style="font-weight:500;">Reset Sample Demo Data</div>
+                <div style="font-size:12px;color:var(--text-muted);">Restores the 6 demo medicines and 14-day realistic history.</div>
+              </div>
+              <button type="button" class="btn btn-danger btn-sm" id="settings-reset-demo">Reset Demo Data</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/assets/js/pages/settings.js"></script>
+</body>
+</html>
